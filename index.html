@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天命統合研究所 | ARCANA ASTRA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#0c241d;
+  --red:#791d29;
+  --gold:#bda16a;
+  --ivory:#e4d5b1;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  color:var(--ivory);
+  background:var(--green);
+  font-family:"Noto Serif JP","Yu Mincho",serif;
+  line-height:1.9;
+}
+
+header {
+  background:var(--red);
+  text-align:center;
+  padding:12px;
+  border-bottom:1px solid var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+main {
+  max-width:800px;
+  margin:auto;
+  padding:20px;
+}
+
+.hero {
+  text-align:center;
+  padding:30px 0;
+}
+
+h1 {
+  font-size:28px;
+  letter-spacing:5px;
+  margin:15px 0 0;
+}
+
+.english {
+  font-family:"Cinzel",serif;
+  letter-spacing:5px;
+  color:var(--gold);
+}
+
+h2 {
+  font-size:20px;
+  color:var(--gold);
+  border-bottom:1px solid var(--gold);
+  padding-bottom:10px;
+}
+
+h3 {
+  color:var(--gold);
+}
+
+.panel {
+  border:1px solid var(--gold);
+  padding:22px;
+  margin:20px 0;
+  background:#132f25;
+}
+
+label {
+  display:block;
+  margin-top:18px;
+  font-size:14px;
+}
+
+input, select {
+  width:100%;
+  padding:13px;
+  margin-top:6px;
+  background:#0c241d;
+  color:var(--ivory);
+  border:1px solid var(--gold);
+  border-radius:0;
+  font-family:inherit;
+  font-size:16px;
+  color-scheme:dark;
+}
+
+input[type="checkbox"] {
+  width:auto;
+}
+
+button {
+  width:100%;
+  padding:16px;
+  margin-top:20px;
+  color:var(--ivory);
+  background:var(--red);
+  border:1px solid var(--gold);
+  font-family:inherit;
+  font-size:16px;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+button:disabled {
+  opacity:.5;
+}
+
+.small {
+  font-size:11px;
+  opacity:.8;
+}
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:13px;
+}
+
+td,th {
+  border:1px solid #88754e;
+  padding:9px;
+  text-align:center;
+}
+
+th {
+  background:var(--red);
+}
+
+.palaces {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
+}
+
+.palace {
+  border:1px solid var(--gold);
+  padding:10px 5px;
+  text-align:center;
+  font-size:12px;
+}
+
+.palace strong {
+  color:var(--gold);
+}
+
+.bar {
+  background:#0c241d;
+  height:9px;
+  margin-bottom:12px;
+}
+
+.fill {
+  height:100%;
+  background:var(--gold);
+}
+
+footer {
+  padding:30px;
+  text-align:center;
+  font-size:11px;
+  border-top:1px solid var(--gold);
+}
+
+#result {
+  display:none;
+}
+
+svg {
+  max-width:100%;
+  height:auto;
+}
+
+a {
+  color:var(--gold);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+紫微斗数 ─ 四柱推命 ─ 西洋占星術
+</header>
+
+<main>
+
+<div class="hero">
+
+<svg viewBox="0 0 240 240" width="230">
+<g fill="none" stroke="#bda16a">
+<circle cx="120" cy="120" r="115"/>
+<circle cx="120" cy="120" r="108"/>
+<circle cx="120" cy="120" r="86"/>
+<circle cx="120" cy="120" r="65"/>
+<path d="M120 34 L194 163 L46 163 Z"/>
+<path d="M120 206 L194 77 L46 77 Z"/>
+<circle cx="120" cy="120" r="32" fill="#791d29"/>
+<path d="M120 94 L126 114 L146 120 L126 126 L120 146 L114 126 L94 120 L114 114 Z" fill="#bda16a"/>
+</g>
+<g fill="#bda16a" font-size="13" text-anchor="middle">
+<text x="120" y="29">子</text>
+<text x="213" y="124">卯</text>
+<text x="120" y="220">午</text>
+<text x="27" y="124">酉</text>
+</g>
+</svg>
+
+<h1>天命統合研究所</h1>
+<div class="english">ARCANA ASTRA</div>
+
+<p>星辰と陰陽五行から紐解く、己の宿命。</p>
+
+<p class="small">
+東洋命理学及び西洋占星術に基づく<br>
+三体系統合鑑定
+</p>
+
+</div>
+
+<div class="panel">
+
+<h2>命理鑑定申請</h2>
+
+<label>生年月日（西暦）</label>
+<input type="date" id="birth" min="1901-01-01" max="2099-12-31">
+
+<label>出生時刻</label>
+<input type="time" id="time" value="12:00">
+
+<label>
+<input type="checkbox" id="unknown">
+出生時刻不明
+</label>
+
+<label>出生地（記録用）</label>
+<input id="place" placeholder="例：兵庫県神戸市">
+
+<label>出生地のUTC時差</label>
+<input id="zone" type="number" min="-12" max="14" step="0.25" value="9">
+
+<p class="small">
+日本は通常 +9。歴史的な夏時間などは手動補正してください。
+</p>
+
+<label>紫微斗数の伝統的な計算区分</label>
+<select id="gender">
+<option value="女">女性</option>
+<option value="男">男性</option>
+</select>
+
+<button id="start">総合命理鑑定を開始</button>
+
+<p id="status" class="small"></p>
+
+</div>
+
+<div id="result">
+
+<div class="panel">
+<h2>第一章　四柱推命</h2>
+<div id="bazi"></div>
+</div>
+
+<div class="panel">
+<h2>第二章　紫微斗数</h2>
+<div id="ziwei"></div>
+</div>
+
+<div class="panel">
+<h2>第三章　西洋占星術</h2>
+<div id="western"></div>
+</div>
+
+<div class="panel">
+<h2>第四章　統合命理鑑定</h2>
+<div id="summary"></div>
+<button id="save">鑑定結果を端末に保存</button>
+<button id="share">鑑定結果をXで共有</button>
+</div>
+
+</div>
+
+<div class="panel">
+<h2>占術用語辞典</h2>
+
+<details>
+<summary>日主</summary>
+<p>四柱推命における日柱の天干。自己を象徴する中心的な要素。</p>
+</details>
+
+<details>
+<summary>通変星</summary>
+<p>日主と他の天干との五行・陰陽関係を分類したもの。</p>
+</details>
+
+<details>
+<summary>命宮</summary>
+<p>紫微斗数において本人の性質や人生の基本傾向を象徴する宮。</p>
+</details>
+
+<details>
+<summary>十四主星</summary>
+<p>紫微星、天機星、太陽星など、紫微斗数の中心となる十四の星。</p>
+</details>
+
+<details>
+<summary>アスペクト</summary>
+<p>天体同士の黄経差に基づく占星術上の象徴的な関係。</p>
+</details>
+
+<details>
+<summary>ネイタルチャート</summary>
+<p>出生時の天体配置を表した図。</p>
+</details>
+
+</div>
+
+</main>
+
+<footer>
+ARCANA ASTRA<br>
+天命統合研究所<br><br>
+本サイトは伝統的占術に基づく自己探究を目的としています。<br>
+未来予測や性格判定の科学的妥当性を保証するものではありません。
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript/lunar.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine/astronomy.browser.min.js"></script>
+
+<script type="module">
+
+const $ = id => document.getElementById(id);
+
+let report = "";
+
+const signs = [
+"牡羊座","牡牛座","双子座","蟹座",
+"獅子座","乙女座","天秤座","蠍座",
+"射手座","山羊座","水瓶座","魚座"
+];
+
+const symbols = [
+"♈","♉","♊","♋","♌","♍",
+"♎","♏","♐","♑","♒","♓"
+];
+
+const elements = [
+"火","地","風","水",
+"火","地","風","水",
+"火","地","風","水"
+];
+
+const stemElement = {
+"甲":"木","乙":"木",
+"丙":"火","丁":"火",
+"戊":"土","己":"土",
+"庚":"金","辛":"金",
+"壬":"水","癸":"水"
+};
+
+const branchElement = {
+"寅":"木","卯":"木",
+"巳":"火","午":"火",
+"辰":"土","戌":"土",
+"丑":"土","未":"土",
+"申":"金","酉":"金",
+"亥":"水","子":"水"
+};
+
+const stemMeaning = {
+"甲":"成長、信念、独立性",
+"乙":"柔軟性、感受性、適応",
+"丙":"表現力、情熱、開放性",
+"丁":"繊細さ、集中力、精神性",
+"戊":"安定、責任感、持続性",
+"己":"育成、調整、現実性",
+"庚":"決断力、改革、規律",
+"辛":"美意識、精密さ、洗練",
+"壬":"探究心、自由、流動性",
+"癸":"直観、思索、観察力"
+};
+
+const signMeaning = [
+"主体性と行動",
+"安定と感覚",
+"知性と交流",
+"感情と帰属",
+"創造と自己表現",
+"分析と秩序",
+"調和と関係性",
+"洞察と変容",
+"探究と自由",
+"責任と達成",
+"独創性と革新",
+"想像力と共感"
+];
+
+const starMeaning = {
+"紫微":"統率と自尊心",
+"天機":"知性と変化",
+"太陽":"表現と奉仕",
+"武曲":"実務と決断",
+"天同":"調和と安楽",
+"廉貞":"情熱と規律",
+"天府":"安定と管理",
+"太陰":"感受性と内省",
+"貪狼":"欲求と多才",
+"巨門":"言語と探究",
+"天相":"調整と公平",
+"天梁":"保護と理念",
+"七殺":"独立と突破",
+"破軍":"変革と再構築"
+};
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,
+ c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"}[c]));
+}
+
+function table(headers,rows){
+ return "<table><thead><tr>"+
+ headers.map(x=>"<th>"+escapeHTML(x)+"</th>").join("")+
+ "</tr></thead><tbody>"+
+ rows.map(r=>"<tr>"+r.map(x=>
+ "<td>"+escapeHTML(x)+"</td>").join("")+"</tr>").join("")+
+ "</tbody></table>";
+}
+
+function norm(x){
+ return ((x%360)+360)%360;
+}
+
+function signIndex(x){
+ return Math.floor(norm(x)/30);
+}
+
+function chart(planets){
+
+ let s='<svg viewBox="0 0 320 320" width="100%">';
+ s+='<g fill="none" stroke="#bda16a">';
+ s+='<circle cx="160" cy="160" r="150"/>';
+ s+='<circle cx="160" cy="160" r="120"/>';
+ s+='<circle cx="160" cy="160" r="95"/>';
+
+ for(let i=0;i<12;i++){
+  const a=(180-i*30)*Math.PI/180;
+  s+=`<line x1="${160+120*Math.cos(a)}"
+  y1="${160-120*Math.sin(a)}"
+  x2="${160+150*Math.cos(a)}"
+  y2="${160-150*Math.sin(a)}"/>`;
+ }
+
+ s+='</g>';
+
+ for(let i=0;i<12;i++){
+  const a=(165-i*30)*Math.PI/180;
+  s+=`<text x="${160+135*Math.cos(a)}"
+  y="${165-135*Math.sin(a)}"
+  fill="#e4d5b1" text-anchor="middle"
+  font-size="15">${symbols[i]}</text>`;
+ }
+
+ planets.forEach((p,i)=>{
+  const a=(180-p.lon)*Math.PI/180;
+  const r=76-(i%3)*17;
+  s+=`<text x="${160+r*Math.cos(a)}"
+  y="${165-r*Math.sin(a)}"
+  fill="#e4d5b1" text-anchor="middle"
+  font-size="16">${p.symbol}</text>`;
+ });
+
+ return s+"</svg>";
+}
+
+$("unknown").onchange=()=>{
+ $("time").disabled=$("unknown").checked;
+};
+
+$("start").onclick=async()=>{
+
+ const birth=$("birth").value;
+ const unknown=$("unknown").checked;
+ const time=$("time").value;
+ const zone=Number($("zone").value);
+
+ if(!birth || (!unknown&&!time)){
+  alert("生年月日と出生時刻を入力してください。");
+  return;
+ }
+
+ if(!Number.isFinite(zone)||zone<-12||zone>14){
+  alert("UTC時差を確認してください。");
+  return;
+ }
+
+ $("start").disabled=true;
+ $("status").textContent="命盤を計算しています……";
+
+ const [y,m,d]=birth.split("-").map(Number);
+ const [h,min]=(unknown?"12:00":time).split(":").map(Number);
+
+ let themes=[];
+ let dayStem="";
+ let sunSign="";
+
+ $("result").style.display="block";
+
+ // 四柱推命
+ try{
+
+  const solar=Solar.fromYmdHms(y,m,d,h,min,0);
+  const lunar=solar.getLunar();
+  const ec=lunar.getEightChar();
+
+  const pillars=[
+   ec.getYear(),ec.getMonth(),ec.getDay()
+  ];
+
+  const labels=["年柱","月柱","日柱"];
+
+  if(!unknown){
+   pillars.push(ec.getTime());
+   labels.push("時柱");
+  }
+
+  dayStem=ec.getDayGan();
+
+  const gods=[
+   ec.getYearShiShenGan(),
+   ec.getMonthShiShenGan(),
+   "日主"
+  ];
+
+  if(!unknown)gods.push(ec.getTimeShiShenGan());
+
+  const counts={"木":0,"火":0,"土":0,"金":0,"水":0};
+
+  pillars.forEach(p=>{
+   counts[stemElement[p[0]]]++;
+   counts[branchElement[p[1]]]++;
+  });
+
+  let html=table(
+   ["柱","干支","天干の通変星"],
+   pillars.map((p,i)=>[labels[i],p,gods[i]])
+  );
+
+  html+="<h3>日主："+dayStem+"</h3>";
+  html+="<p>伝統的象意："+stemMeaning[dayStem]+"</p>";
+
+  html+="<h3>表面上の五行分布</h3>";
+
+  for(const e of Object.keys(counts)){
+   const v=Math.round(counts[e]/(pillars.length*2)*100);
+   html+=e+"　"+v+"%"+
+   '<div class="bar"><div class="fill" style="width:'+v+'%"></div></div>';
+  }
+
+  html+="<p class='small'>蔵干・季節の強弱を加重しない単純集計です。</p>";
+
+  html+="<p class='small'>日本標準時相当の暦計算を使用。節入り付近や海外出生では補正が必要です。</p>";
+
+  if(unknown){
+   html+="<p>出生時刻不明のため時柱を省略。節入り日などの結果は暫定です。</p>";
+  }
+
+  $("bazi").innerHTML=html;
+  themes.push("四柱推命："+stemMeaning[dayStem]);
+
+ }catch(e){
+  $("bazi").textContent="四柱推命の計算に失敗しました。暦ライブラリの読み込みをご確認ください。";
+ }
+
+ // 紫微斗数
+ if(unknown){
+  $("ziwei").textContent="紫微斗数は出生時刻が必要なため、今回は命盤を確定しません。";
+ }else{
+
+  try{
+
+   const {astro}=await import(
+    "https://esm.sh/iztro@2.5.3"
+   );
+
+   const timeIndex=Math.floor((h+1)/2)%12;
+
+   const astrolabe=astro.bySolar(
+    birth,timeIndex,$("gender").value,true,"ja-JP"
+   );
+
+   let html="<h3>十二宮命盤</h3>";
+   html+='<div class="palaces">';
+
+   astrolabe.palaces.forEach(p=>{
+
+    const stars=p.majorStars.map(s=>s.name).join("・");
+
+    html+='<div class="palace"><strong>'+
+     escapeHTML(p.name)+'</strong><br>'+
+     escapeHTML(p.heavenlyStem+p.earthlyBranch)+
+     '<br>'+escapeHTML(stars||"主星なし")+
+     '</div>';
+
+   });
+
+   html+="</div>";
+
+   const soul=astrolabe.palaces.find(p=>
+    p.name==="命宮"||p.name==="命宫"
+   );
+
+   if(soul){
+    const names=soul.majorStars.map(s=>s.name);
+
+    html+="<h3>命宮の主星</h3><p>"+
+     escapeHTML(names.join("・")||"主星なし")+
+     "</p>";
+
+    names.forEach(n=>{
+     const key=n.replace(/星$/,"");
+     if(starMeaning[key]){
+      html+="<p>"+escapeHTML(n+"："+starMeaning[key])+"</p>";
+      themes.push("紫微斗数："+starMeaning[key]);
+     }
+    });
+   }
+
+   $("ziwei").innerHTML=html;
+
+  }catch(e){
+   $("ziwei").textContent="紫微斗数ライブラリを読み込めませんでした。通信環境をご確認ください。";
+  }
+
+ }
+
+ // 西洋占星術
+ try{
+
+  const utc=new Date(
+   Date.UTC(y,m-1,d,h,min)-zone*3600000
+  );
+
+  const A=window.Astronomy;
+
+  const bodies=[
+   ["Sun","太陽","☉"],
+   ["Moon","月","☽"],
+   ["Mercury","水星","☿"],
+   ["Venus","金星","♀"],
+   ["Mars","火星","♂"],
+   ["Jupiter","木星","♃"],
+   ["Saturn","土星","♄"],
+   ["Uranus","天王星","♅"],
+   ["Neptune","海王星","♆"],
+   ["Pluto","冥王星","♇"]
+  ];
+
+  const planets=bodies.map(([body,name,symbol])=>{
+
+   const vector=A.GeoVector(A.Body[body],utc,true);
+   const lon=norm(A.Ecliptic(vector).elon);
+
+   return {name,symbol,lon};
+
+  });
+
+  sunSign=signs[signIndex(planets[0].lon)];
+
+  let html="<h3>出生時の天体配置</h3>";
+
+  html+=chart(planets);
+
+  html+=table(
+   ["天体","星座","度数"],
+   planets.map(p=>[
+    p.name,
+    signs[signIndex(p.lon)],
+    (p.lon%30).toFixed(2)+"°"
+   ])
+  );
+
+  html+="<h3>主要アスペクト</h3>";
+
+  const aspects=[
+   [0,"コンジャンクション",8],
+   [60,"セクスタイル",4],
+   [90,"スクエア",6],
+   [120,"トライン",6],
+   [180,"オポジション",8]
+  ];
+
+  let rows=[];
+
+  for(let i=0;i<planets.length;i++){
+   for(let j=i+1;j<planets.length;j++){
+
+    let diff=Math.abs(planets[i].lon-planets[j].lon);
+    diff=Math.min(diff,360-diff);
+
+    aspects.forEach(([angle,name,orb])=>{
+     if(Math.abs(diff-angle)<=orb){
+      rows.push([
+       planets[i].name+"・"+planets[j].name,
+       name,
+       Math.abs(diff-angle).toFixed(1)+"°"
+      ]);
+     }
+    });
+
+   }
+  }
+
+  html+=rows.length?
+   table(["天体","アスペクト","オーブ"],rows):
+   "<p>該当なし</p>";
+
+  html+="<h3>太陽星座："+sunSign+"</h3>";
+
+  html+="<p>伝統的象意："+
+   signMeaning[signIndex(planets[0].lon)]+"</p>";
+
+  html+="<p class='small'>地心・トロピカル方式。ハウス、ASC、MCは未実装です。</p>";
+
+  if(unknown){
+   html+="<p>出生時刻不明のため現地正午を仮定。月や境界付近の星座、アスペクトは暫定値です。</p>";
+  }
+
+  $("western").innerHTML=html;
+
+  themes.push("西洋占星術："+signMeaning[signIndex(planets[0].lon)]);
+
+ }catch(e){
+  $("western").textContent="天体計算ライブラリを読み込めませんでした。";
+ }
+
+ // 統合結果
+
+ $("summary").innerHTML=
+  "<h3>三体系の象徴的テーマ</h3>"+
+  (themes.length?themes.map(t=>
+   "<p>"+escapeHTML(t)+"</p>"
+  ).join(""):"<p>鑑定結果を取得できませんでした。</p>")+
+  "<p>各占術の象意を比較し、自分の価値観や行動傾向について考えるための資料としてご利用ください。</p>"+
+  "<p class='small'>占術間の一致は科学的な信頼度を意味しません。</p>";
+
+ report="天命統合研究所｜ARCANA ASTRA\n"+
+  (dayStem?"日主："+dayStem+"\n":"")+
+  (sunSign?"太陽星座："+sunSign+"\n":"")+
+  themes.join("\n");
+
+ $("status").textContent="鑑定処理が終了しました。各章の結果をご確認ください。";
+ $("start").disabled=false;
+
+ $("result").scrollIntoView({behavior:"smooth"});
+
+};
+
+$("save").onclick=()=>{
+
+ const content=[
+ "天命統合研究所",
+ $("bazi").innerText,
+ $("ziwei").innerText,
+ $("western").innerText,
+ $("summary").innerText
+ ].join("\n\n");
+
+ const blob=new Blob([content],{
+  type:"text/plain;charset=utf-8"
+ });
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="arcana-astra.txt";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+};
+
+$("share").onclick=()=>{
+
+ const text=report+"\n#天命統合研究所 #ARCANAASTRA";
+
+ window.open(
+  "https://twitter.com/intent/tweet?text="+
+  encodeURIComponent(text),
+  "_blank"
+ );
+
+};
+
+</script>
+</body>
+</html>
